@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Telegram Wrapped 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=5" />
+</head>
+<body>
+  <!-- Яркий динамический фон и 3D-формы в стиле GRAM / Spotify Wrapped -->
+  <div class="wrapped-bg" id="wrapped-bg" aria-hidden="true">
+    <div class="bg-mood" id="bg-mood"></div>
+    <div class="bg-glow glow-sky"></div>
+    <div class="bg-glow glow-violet"></div>
+    <div class="bg-parallax" id="bg-parallax">
+      <div class="shape-3d shape-star"></div>
+      <div class="shape-3d shape-torus-top"></div>
+      <div class="shape-3d shape-capsule-top"></div>
+      <div class="shape-3d shape-capsule-bot"></div>
+      <div class="shape-3d shape-torus-bot"></div>
+      <div class="shape-3d shape-sphere-mid"></div>
+      <div class="shape-3d shape-cube"></div>
+    </div>
+  </div>
+
+  <!-- Загрузка -->
+  <div id="loading-screen" class="center-screen">
+    <div class="glass-loader"></div>
+    <p class="loader-text">Подготовка итогов 2026...</p>
+  </div>
+
+  <!-- Ошибка доступа -->
+  <div id="error-screen" class="center-screen hidden">
+    <div class="frosted-card compact-card">
+      <div class="card-pill">Уведомление</div>
+      <h2 class="card-title">Не удалось открыть</h2>
+      <p id="error-message" class="card-sub">Откройте приложение из диалога с ботом.</p>
+      <button id="retry-btn" class="pill-action-btn" style="margin-top:16px;">Повторить</button>
+    </div>
+  </div>
+
+  <!-- Онбординг, вход по номеру / QR, 2FA, загрузка файла и живой прогресс -->
+  <main id="setup-shell" class="wrapped-shell hidden">
+    <header class="wrapped-topbar">
+      <div class="brand-lockup">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 9.5L12 22L4 9.5L12 2Z" fill="white" fill-opacity="0.95"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Telegram Wrapped</div>
+          <div class="brand-sub" id="setup-brand-sub">Итоги 2026 года</div>
+        </div>
+      </div>
+      <div class="top-circle-actions">
+        <button id="setup-help-btn" class="circle-icon-btn" aria-label="Как это работает">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+        <button id="setup-close-btn" class="circle-icon-btn" aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div id="setup-stage" class="setup-stage"></div>
+  </main>
+
+  <!-- Пошаговый Stories Wrapped экран -->
+  <main id="app-shell" class="wrapped-shell hidden">
+    <div class="story-bars" id="step-bars"></div>
+
+    <header class="wrapped-topbar">
+      <div class="brand-lockup">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 9.5L12 22L4 9.5L12 2Z" fill="white" fill-opacity="0.95"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Telegram Wrapped</div>
+          <div class="brand-sub" id="wrapped-user-sub">2026 год</div>
+        </div>
+      </div>
+      <div class="top-circle-actions">
+        <button id="chapters-btn" class="circle-icon-btn" aria-label="Все разделы">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+        <button id="wrapped-close-btn" class="circle-icon-btn" aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="story-stage" id="step-viewport">
+      <div class="story-slides" id="step-slides"></div>
+    </section>
+  </main>
+
+  <!-- Список разделов Stories -->
+  <div id="chapters-modal" class="sheet-backdrop hidden">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3>Разделы итогов</h3>
+        <button id="chapters-close" class="circle-icon-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="chapters-list" class="sheet-list"></div>
+    </div>
+  </div>
+
+  <!-- Подсказка по способам запуска -->
+  <div id="guide-modal" class="sheet-backdrop hidden">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3>Как посмотреть свои итоги</h3>
+        <button id="guide-close" class="circle-icon-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-list" style="gap:10px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,0.88);">
+        <div class="frosted-mini-box">
+          <div class="mini-head">По номеру телефона (удобнее всего на смартфоне)</div>
+          <p>Введите номер — код подтверждения придёт прямо в сервисные уведомления Telegram. Считаем все личные переписки за 2026 год и автоматически закроем временный вход.</p>
+        </div>
+        <div class="frosted-mini-box">
+          <div class="mini-head">По QR-коду</div>
+          <p>Откройте Telegram на втором устройстве → Настройки → Устройства → Подключить устройство и наведите камеру.</p>
+        </div>
+        <div class="frosted-mini-box">
+          <div class="mini-head">Загрузка файла истории</div>
+          <p>В компьютерном Telegram: Настройки → Продвинутые настройки → Экспорт данных Telegram, отметьте «Личные чаты» и формат JSON, затем прикрепите .json или .zip (до 250 МБ) прямо здесь.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Полноэкранный просмотр карточки -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="lightbox-close" class="circle-icon-btn lightbox-x">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <img id="lightbox-img" src="" alt="Карточка итогов" />
+    <div class="lightbox-actions">
+      <button id="lightbox-download" class="pill-action-btn">Скачать карточку</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="assets/app.js?v=5"></script>
+</body>
+</html>

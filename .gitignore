@@ -1,0 +1,39 @@
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+
+# Сессии Telethon и локальные базы (на всякий случай)
+*.session
+*.session-journal
+*.sqlite*
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+
+# Логи, IDE и временные файлы
+*.log
+*.png
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Шрифты (если пользователь добавляет локально)
+fonts/*.ttf
+fonts/*.otf
+!fonts/README.txt
